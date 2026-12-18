@@ -1,6 +1,3 @@
-const search=document.getElementById('siteSearch');
-if(search){search.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const q=search.value.trim().toLowerCase();if(!q)return;const cards=[...document.querySelectorAll('.experiment-card')];const hit=cards.find(c=>c.innerText.toLowerCase().includes(q));if(hit){hit.scrollIntoView({behavior:'smooth',block:'center'});hit.style.outline='3px solid #56b9ef';setTimeout(()=>hit.style.outline='',1600)}else{alert('No matching experiment found on this page.')}})}
-
 /* Scroll-linked physics hero */
 (() => {
   const hero = document.querySelector('.hero-physics');
@@ -129,48 +126,95 @@ if(search){search.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const
  }
  addEventListener('resize',resize);resize();frame(performance.now());
 })();
-/* Compact homepage / click-to-open section navigation — robust */
+
+/* Department views and deep links. */
 (() => {
- const ids=['about','people','research','facilities','lab','resources','contact'];
- const homeSections=()=>document.querySelectorAll('main > .section');
- function setHome(){
-   document.body.classList.remove('page-view');
-   document.body.classList.add('page-home');
-   homeSections().forEach(s=>s.style.display=(s.id==='news'?'block':'none'));
-   const footer=document.querySelector('footer'); if(footer) footer.style.display='block';
-   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='index.html'));
-   window.scrollTo(0,0);
- }
- function setView(id){
-   const target=document.getElementById(id); if(!target){setHome();return;}
-   document.body.classList.remove('page-home');
+ const routes = new Set(['about','people','research','facilities','lab','resources','contact','news','notices','research-optics','research-quantum','research-materials']);
+ const sections = [...document.querySelectorAll('main > .section')];
+ const footer = document.querySelector('footer');
+ const getView = id => id === 'notices' ? 'news' : id.startsWith('research-') ? 'research' : id;
+ const updateNav = view => document.querySelectorAll('.nav a').forEach(a => {
+   const selected = view ? a.getAttribute('href') === '#' + view : a.getAttribute('href') === 'index.html';
+   a.classList.toggle('active', selected);
+   if(selected) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+ });
+ const resetScroll = () => window.scrollTo({top:0,behavior:'instant'});
+ function navigate(id, focusTarget=false) {
+   if(!routes.has(id)) {
+     document.body.classList.replace('page-view','page-home');
+     document.body.classList.add('page-home');
+     sections.forEach(s => {s.classList.remove('view-active');s.style.display='none'});
+     footer.classList.remove('view-active');
+     footer.style.display='block';
+     updateNav(null);resetScroll();return;
+   }
+   const view = getView(id);
+   document.body.classList.replace('page-home','page-view');
    document.body.classList.add('page-view');
-   homeSections().forEach(s=>{s.classList.remove('view-active');s.style.display='none'});
-   target.classList.add('view-active');target.style.display='block';
-   const footer=document.querySelector('footer'); if(footer) footer.style.display=(id==='contact'?'block':'none');
-   document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
-   window.scrollTo(0,0);
+   sections.forEach(s => {const active=s.id===view;s.classList.toggle('view-active',active);s.style.display=active?'block':'none'});
+   footer.classList.toggle('view-active',view==='contact');
+   footer.style.display=view==='contact'?'block':'none';
+   updateNav(view);resetScroll();
+   if(id!==view || focusTarget) {
+      requestAnimationFrame(() => {
+         const target = document.getElementById(id);
+         if(target){target.scrollIntoView({block:'start',behavior:'instant'});target.classList.add('highlight-target');setTimeout(()=>target.classList.remove('highlight-target'),1800)}
+      });
+   }
  }
- function navigate(){
-   const id=location.hash.replace(/^#/,'');
-   if(ids.includes(id)||id==='news'||id==='notices') setView(id==='notices'?'news':id); else setHome();
+ function go(id) {
+   const next = id ? '#'+id : location.pathname+location.search;
+   if(location.hash !== (id?'#'+id:''))history.pushState(null,'',next);
+   navigate(id);
  }
  document.addEventListener('click',e=>{
-   const a=e.target.closest('a'); if(!a)return;
+   const a=e.target.closest('a');if(!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button!==0)return;
    const href=a.getAttribute('href')||'';
-   if(href==='index.html'){e.preventDefault();history.pushState(null,'',location.pathname);setHome();return}
-   if(!href.startsWith('#'))return;
-   const id=href.slice(1);
-   if(id==='news'||id==='notices'){
-     if(document.body.classList.contains('page-home')){e.preventDefault();document.getElementById(id==='notices'?'notices':'news')?.scrollIntoView({behavior:'smooth'});}
-     return;
-   }
-   if(!ids.includes(id))return;
-   e.preventDefault();
-   history.pushState(null,'','#'+id);
-   setView(id);
+   if(href==='index.html'){e.preventDefault();go('');return}
+   if(href.startsWith('#') && routes.has(href.slice(1))){e.preventDefault();go(href.slice(1))}
  });
- window.addEventListener('popstate',navigate);
- window.addEventListener('hashchange',navigate);
- navigate();
+ const onRoute=()=>navigate(location.hash.slice(1));
+ window.addEventListener('popstate',onRoute);window.addEventListener('hashchange',onRoute);onRoute();
+ const search=document.getElementById('siteSearch');
+ search?.addEventListener('keydown',e=>{
+   if(e.key!=='Enter')return;
+   const query=search.value.trim().toLowerCase();if(!query)return;
+   const hit=[...document.querySelectorAll('.experiment-card')].find(c=>c.textContent.toLowerCase().includes(query));
+   if(!hit){alert('No matching experiment found. Try a different search term.');return}
+   go('lab');requestAnimationFrame(()=>{hit.scrollIntoView({block:'center',behavior:'instant'});hit.classList.add('highlight-target');hit.focus({preventScroll:true});setTimeout(()=>hit.classList.remove('highlight-target'),1800)});
+ });
+})();
+
+/* Four-slide hero: automatic playback with manual controls and reduced-motion support. */
+(() => {
+ const carousel=document.querySelector('.welcome-carousel'); if(!carousel)return;
+ const slides=[...carousel.querySelectorAll('[data-slide]')];
+ const dots=[...carousel.querySelectorAll('[data-slide-to]')];
+ const toggle=carousel.querySelector('[data-carousel-toggle]');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let current=0, paused=reduce.matches, hovering=false, timer=null;
+ function render(index) {
+   current=(index+slides.length)%slides.length;
+   slides.forEach((slide,i)=>{slide.hidden=i!==current;slide.classList.toggle('is-active',i===current)});
+   dots.forEach((dot,i)=>{if(i===current)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current')});
+ }
+ function schedule() {
+   clearTimeout(timer);
+   if(!paused && !hovering && !document.hidden && document.body.classList.contains('page-home'))timer=setTimeout(()=>{render(current+1);schedule()},6000);
+ }
+ function manual(index){render(index);schedule()}
+ function showToggle(){toggle.textContent=paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');toggle.setAttribute('aria-pressed',String(paused))}
+ toggle.addEventListener('click',()=>{paused=!paused;showToggle();schedule()});
+ carousel.querySelector('[data-carousel-prev]').addEventListener('click',()=>manual(current-1));
+ carousel.querySelector('[data-carousel-next]').addEventListener('click',()=>manual(current+1));
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>manual(i)));
+ carousel.addEventListener('mouseenter',()=>{hovering=true;schedule()});
+ carousel.addEventListener('mouseleave',()=>{hovering=false;schedule()});
+ carousel.addEventListener('focusin',()=>{hovering=true;schedule()});
+ carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget)){hovering=false;schedule()}});
+ carousel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(current+(e.key==='ArrowLeft'?-1:1))}});
+ document.addEventListener('visibilitychange',schedule);
+ new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class']});
+ reduce.addEventListener?.('change',()=>{paused=reduce.matches;showToggle();schedule()});
+ render(0);showToggle();schedule();
 })();
