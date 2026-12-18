@@ -243,3 +243,19 @@ body.page-view .stats{background:#dce6ea!important}
 @media(max-width:1120px){.site-header .topbar{min-height:88px}.site-header .institute-emblem{width:62px;height:62px;flex-basis:62px}}
 @media(max-width:760px){.site-header .topbar{min-height:78px}.site-header .brand{gap:8px}.site-header .institute-emblem{width:48px;height:48px;flex-basis:48px}}
 @media(max-width:480px){.site-header .institute-emblem{width:42px;height:42px;flex-basis:42px}.site-header .department-title{max-width:140px}.site-header .brand-main{font-size:12px}}
+
+/* People directory — all presentation rules scoped to this section. */
+#people .people-group{margin:32px 0 42px}
+#people .people-group-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #dbe5e9}
+#people .people-group-heading h3{margin:0;font-size:clamp(21px,2vw,27px);line-height:1.3}
+#people .people-group-heading a{font-size:13px;font-weight:700}
+#people .people-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:23px 24px}
+#people .people-card h4{margin:0;font-size:20px;line-height:1.3;font-weight:750}
+#people .people-card p{margin:0;font-size:14px;line-height:1.55}
+body.page-view #people .people-card .people-role{font-weight:650;color:#23627e!important}
+#people .people-card .people-area{margin-bottom:5px}
+#people .people-card .people-supervisor{font-size:12px}
+#people .people-card .people-profile{margin-top:auto;padding-top:12px;border-top:1px solid #e3ebef;font-size:13px}
+#people .people-profile:hover,#people .people-group-heading a:hover{text-decoration:underline}
+#people .people-source-note{font-size:12px;line-height:1.5;margin:0}
+@media(max-width:760px){#people .people-group{margin:26px 0 32px}#people .people-card{padding:19px 20px}}
