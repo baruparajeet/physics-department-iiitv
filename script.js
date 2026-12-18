@@ -191,8 +191,7 @@
  const slides=[...carousel.querySelectorAll('[data-slide]')];
  const dots=[...carousel.querySelectorAll('[data-slide-to]')];
  const toggle=carousel.querySelector('[data-carousel-toggle]');
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
- let current=0, paused=reduce.matches, hovering=false, timer=null;
+ let current=0, paused=false, timer=null;
  function render(index) {
    current=(index+slides.length)%slides.length;
    slides.forEach((slide,i)=>{slide.hidden=i!==current;slide.classList.toggle('is-active',i===current)});
@@ -200,7 +199,7 @@
  }
  function schedule() {
    clearTimeout(timer);
-   if(!paused && !hovering && !document.hidden && document.body.classList.contains('page-home'))timer=setTimeout(()=>{render(current+1);schedule()},6000);
+   if(!paused && !document.hidden && document.body.classList.contains('page-home'))timer=setTimeout(()=>{render(current+1);schedule()},3000);
  }
  function manual(index){render(index);schedule()}
  function showToggle(){toggle.textContent=paused?'▶':'Ⅱ';toggle.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');toggle.setAttribute('aria-pressed',String(paused))}
@@ -208,13 +207,8 @@
  carousel.querySelector('[data-carousel-prev]').addEventListener('click',()=>manual(current-1));
  carousel.querySelector('[data-carousel-next]').addEventListener('click',()=>manual(current+1));
  dots.forEach((dot,i)=>dot.addEventListener('click',()=>manual(i)));
- carousel.addEventListener('mouseenter',()=>{hovering=true;schedule()});
- carousel.addEventListener('mouseleave',()=>{hovering=false;schedule()});
- carousel.addEventListener('focusin',()=>{hovering=true;schedule()});
- carousel.addEventListener('focusout',e=>{if(!carousel.contains(e.relatedTarget)){hovering=false;schedule()}});
  carousel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(current+(e.key==='ArrowLeft'?-1:1))}});
  document.addEventListener('visibilitychange',schedule);
  new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class']});
- reduce.addEventListener?.('change',()=>{paused=reduce.matches;showToggle();schedule()});
  render(0);showToggle();schedule();
 })();

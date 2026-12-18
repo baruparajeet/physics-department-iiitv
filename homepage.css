@@ -174,3 +174,72 @@ body.page-home .site-header .search{background:#f2f6f8!important;border-color:#d
 body.page-home .site-header .search input{color:#112e43!important}
 body.page-home .site-header .search input::placeholder{color:#556c7a!important}
 body.page-home .site-header .search span{color:#164663!important}
+
+/* Light academic theme: white page surfaces and the supplied institutional emblem. */
+html,body{background:#fff!important;color:#17384c!important}
+.site-header,.page-home .site-header,.page-view .site-header{
+ background:#fff!important;color:#12354a!important;border-bottom:1px solid #dbe5e9!important;
+}
+.site-header .institute-emblem{
+ display:block;width:74px;height:74px;flex:0 0 74px;object-fit:contain;
+ border:0;background:#fff;
+}
+.site-header .brand{align-items:center;gap:13px}
+.site-header .topbar{min-height:100px}
+.site-header .contact-strip{background:#f7f9fa!important;color:#314c5d!important;border-bottom:1px solid #e2e9ed}
+.site-header .contact-strip a{color:#314c5d!important;font-weight:600}
+.site-header .nav,body.page-home .site-header .nav,body.page-view .site-header .nav{
+ background:#fff!important;border-top:1px solid #e2e9ed;box-shadow:0 2px 5px #183b4d08
+}
+.site-header .nav a,body.page-home .site-header .nav a,body.page-view .site-header .nav a{
+ color:#244859!important;background:transparent!important;border-bottom:3px solid transparent!important;text-shadow:none!important
+}
+.site-header .nav a.active,.site-header .nav a:hover,
+body.page-home .site-header .nav a.active,body.page-home .site-header .nav a:hover,
+body.page-view .site-header .nav a.active,body.page-view .site-header .nav a:hover{
+ color:#0e5672!important;background:#edf5f8!important;border-bottom-color:#20627e!important
+}
+.home-updates,.home-research,.home-links{background:#fff!important}
+.home-updates{border-bottom:1px solid #e1e8ec}
+.home-links{border-top:1px solid #e1e8ec}
+.update-panel,.research-tile,.home-link-grid a{box-shadow:0 3px 14px #163e5210}
+body.page-home .footer,body.page-view .footer{
+ background:#f8fafb!important;color:#193a4e!important;border-top:1px solid #dce6ea!important;
+}
+.footer .footer-brand,.footer h3,.footer h4{color:#17384c!important}
+.footer p,.footer a,.footer li,.footer-bottom{color:#496575!important}
+.footer a:hover{color:#166987!important;text-decoration:underline}
+.footer-bottom{border-top-color:#dce6ea!important}
+body.page-view #physicsCanvas.site-physics-canvas{opacity:.035!important}
+body.page-view main:before{background:none!important}
+body.page-view main,body.page-view main>.section,body.page-view .section,
+body.page-view .section-soft,body.page-view .section-dark,body.page-view .section.view-active{
+ background:#fff!important;color:#193a4e!important;
+}
+body.page-view .section h1,body.page-view .section h2,body.page-view .section h3,body.page-view .section h4,
+body.page-view .section-title h2,body.page-view .section li,body.page-view .section span,
+body.page-view .section label,body.page-view .section strong,body.page-view .section dt,body.page-view .section dd,
+body.page-view .image-card h3,body.page-view .people-placeholder strong,body.page-view .stats strong,
+body.page-view .facility h3,body.page-view .panel-head h2,body.page-view .news-item h3,body.page-view .notice-list b,body.page-view .event h3{
+ color:#17384c!important;
+}
+body.page-view .section p,body.page-view .section-title p:not(.eyebrow),body.page-view .image-card p,
+body.page-view .facility p,body.page-view .people-placeholder span,body.page-view .stats span,
+body.page-view .news-item p,body.page-view .notice-list span,body.page-view .event p{color:#4b6575!important}
+body.page-view .section .eyebrow,body.page-view .section a,body.page-view .image-card a,
+body.page-view .facility a,body.page-view .resource-list a,body.page-view .panel-head a,body.page-view .text-link{
+ color:#155c7a!important;
+}
+body.page-view .section .panel,body.page-view .section .card,body.page-view .section .experiment-card,
+body.page-view .section .resource-card,body.page-view .image-card,body.page-view .people-placeholder div,
+body.page-view .resource-list a,body.page-view .facility,body.page-view .stats div,
+body.page-view .section-dark .experiment-card{
+ background:#fff!important;color:#17384c!important;border:1px solid #dbe5e9!important;
+ box-shadow:0 3px 16px #1b4f6210!important;backdrop-filter:none!important
+}
+body.page-view .section-dark .experiment-card h3,body.page-view .section-dark .experiment-card small{color:#244859!important}
+body.page-view .section-dark .experiment-card:hover,body.page-view .resource-list a:hover{background:#edf5f8!important;border-color:#20627e!important}
+body.page-view .stats{background:#dce6ea!important}
+@media(max-width:1120px){.site-header .topbar{min-height:88px}.site-header .institute-emblem{width:62px;height:62px;flex-basis:62px}}
+@media(max-width:760px){.site-header .topbar{min-height:78px}.site-header .brand{gap:8px}.site-header .institute-emblem{width:48px;height:48px;flex-basis:48px}}
+@media(max-width:480px){.site-header .institute-emblem{width:42px;height:42px;flex-basis:42px}.site-header .department-title{max-width:140px}.site-header .brand-main{font-size:12px}}
