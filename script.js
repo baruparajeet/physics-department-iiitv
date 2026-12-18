@@ -129,12 +129,13 @@
 
 /* Department views and deep links. */
 (() => {
- const routes = new Set(['about','people','research','facilities','lab','resources','contact','news','notices','research-optics','research-quantum','research-materials']);
+ const routes = new Set(['about','people','people-faculty','people-scholars','people-staff','research','facilities','lab','resources','contact','news','notices','research-optics','research-quantum','research-materials']);
  const sections = [...document.querySelectorAll('main > .section')];
  const footer = document.querySelector('footer');
  const getView = id => id === 'notices' ? 'news' : id.startsWith('research-') ? 'research' : id;
  const updateNav = view => document.querySelectorAll('.nav a').forEach(a => {
-   const selected = view ? a.getAttribute('href') === '#' + view : a.getAttribute('href') === 'index.html';
+   const navView = view && view.startsWith('people-') ? 'people' : view;
+   const selected = navView ? a.getAttribute('href') === '#' + navView : a.getAttribute('href') === 'index.html';
    a.classList.toggle('active', selected);
    if(selected) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
  });
